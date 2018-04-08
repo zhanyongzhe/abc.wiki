@@ -19,6 +19,7 @@ table(test_split_dataset$is_signed)
 #查看测试集signed数据分布
 
 3、对train和test数据进行数据平衡处理（SMOTE算法）
+
 train_split_dataset$is_signed <- as.factor(train_split_dataset$is_signed)
 train_split_dataset_smote <- SMOTE(SMOTE_formula, train_split_dataset, perc.over = 1000, perc.under=110)
 train_split_dataset$is_signed <- (as.integer(train_split_dataset$is_signed )  - 1 )
@@ -60,5 +61,5 @@ prop.table(table(test_split_dataset_smote$is_signed))
     后验估计的准确性？
     从几率（odds）的角度考虑：几率表达的是样本属于正类的可能性与属于负类的可能性的比值。模型对于样本的预测几率为y/1−y。 
 模型在做出决策时，当然希望能够遵循真实样本总体的正负类样本分布：设 θ 等于正类样本数除以全部样本数，那么样本的真实几率为 θ/1−θ 。当观测 
-    几率大于真实几率时，也就是 y^>θ 时，那么就判定这个样本属于正类。
+几率大于真实几率时，也就是 y^>θ 时，那么就判定这个样本属于正类。
 虽然我们无法获悉真实样本总体，但之于训练集，存在这样一个假设：训练集是真实样本总体的无偏采样。正是因为这个假设，所以认为训练集的观测几率 θ/1−θ 就代表了真实几率 θ/1−θ 。
