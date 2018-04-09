@@ -55,9 +55,22 @@ prop.table(table(test_split_dataset_smote$is_signed))
 　　对于分类问题（将某个样本划分到某一类），也就是离散变量问题，CART使用Gini值作为评判标准。定义为Gini=1-∑(P(i)*P(i)),P(i)为当前节点上数据集中第i类样本的比例。例如：分为2类，当前节点上有100个样本，属于第一类的样本有70个，属于第二类的样本有30个，则Gini=1-0.7×07-0.3×03=0.42，可以看出，类别分布越平均，Gini值越大，类分布越不均匀，Gini值越小。
 
 在寻找最佳的分类特征和阈值时，评判标准为：argmax（Gini-GiniLeft-GiniRight），即寻找最佳的特征f和阈值th，使得当前节点的Gini值减去左子节点的Gini和右子节点的Gini值最大。
-
-
-
+    随机森林特点（R语言） 
+   
+    library(randomForest)
+    set.seed(100)
+    ntree_fit<-randomForest(SMOTE_formula,data=train_split_dataset,ntree=1000,importance=TRUE,na.action=na.exclude)
+    SMOTE_formula为随机森林的特征选择y~x1+x2+x3....
+    SMOTE_formula <- is_signed ~  u_brand_name +  u_media_first_name  + ...
+    data为数据集
+    ntree为建立随机森林的个数，默认个数为500（没有深度选择）
+    na.action=na.exclude缺失数据时，处理方式
+    importance逻辑参数，是否计算各个变量在模型中的重要性
+    预测时的用法：
+    类别预测
+    new_comer_predict_test_prob<-predict(ntree_fit,newdata=test_split_dataset,type="class")
+    可能概率预测
+    new_comer_predict_test_prob<-predict(ntree_fit,newdata=src_data,type="response")
     后验估计的准确性？
     从几率（odds）的角度考虑：几率表达的是样本属于正类的可能性与属于负类的可能性的比值。模型对于样本的预测几率为y/1−y。 
 模型在做出决策时，当然希望能够遵循真实样本总体的正负类样本分布：设 θ 等于正类样本数除以全部样本数，那么样本的真实几率为 θ/1−θ 。当观测 
